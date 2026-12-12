@@ -5,6 +5,12 @@ OpsForge follows semantic versioning from `v1.0.0`; the API contract's versions 
 
 ## Unreleased
 
+## 1.3.0 (unreleased: tagged at merge)
+
+- **Run outputs (contract minor 3):** a named `run` step's stdout and stderr, interleaved as they arrived (the last 64
+  KiB), go to `runOutput.outputs` like a program's, in `run` and sandbox `actions`; probes are unchanged and `value`
+  still reads stdout only (`host_capture`). Client: Academy's manifest challenges show kubectl's own errors.
+
 ## 1.2.0 (2026-12-12)
 
 Contract 1.2: environments (minor 1) and programs (minor 2), both additive over 1.0 (`contract/README.md`). OpsForge

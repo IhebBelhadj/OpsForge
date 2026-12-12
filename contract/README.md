@@ -37,7 +37,8 @@ requirements and always cleaned up by OpsForge.
   of the sandbox's namespace with the runtime's image (`python`, `javascript`, `go`): the files read-only in `/work`,
   `cmd` as the command, no network, no service account, non-root, the runtime's memory, one CPU, `timeout` (default
   10 s, at most 60 s) counted from the container's start. Metrics `exit`, `seconds`, `timed_out`, `oom` (and `value`,
-  a number on its last line); a named one's output (stdout and stderr, 64 KiB) is in `runOutput.outputs`. Allowed
+  a number on its last line); a named one's output (stdout and stderr, 64 KiB) is in `runOutput.outputs`. Minor 3: so is a named `run` step's
+  (stdout and stderr as they arrived, the last 64 KiB), e.g. kubectl's errors for a client's report. Allowed
   anywhere a sandbox with a namespace runs steps, probes included (it changes nothing outside its namespace). An
   environment's `runtimes` has its K3s nodes pull those images when provisioned; `requires.runtimes` asks for them.
 - Under `/v1/sandboxes/{id}/`: `files/...` and `moves` (its workspace: 1 MiB per file, 10 MiB in all, paths
@@ -88,3 +89,4 @@ holds what this release returns for fixed inputs (written by `tests/test_api.py`
 | 0 | 1.0.0 | `version`, `state` (with `placeholders`), `run`, `probe`, `heal`, `validate-steps`, `sandbox`; over HTTP: jobs and sandboxes (files, terminal, probes, actions, reset) |
 | 1 | 1.1.0 | Environments (docs/PLAN.md Phase 12): `environment.schema.json` (topology.yml's format, published); `sandboxInput.environment` (the sandbox reshapes the lab to it, then runs alone); the `environment` step (an RFC 7386 merge patch of it, in setup and actions only); `stepsInput` sets' `environment` (what those steps patch, checked patch by patch) |
 | 2 | 1.2.0 | Programs: the `program` step (code run in a locked-down pod of the sandbox's namespace); `runOutput.outputs` (named programs' output); environments' `runtimes` (images pulled at provisioning); `requires.runtimes` |
+| 3 | 1.3.0 | Run outputs: a named `run` step's stdout and stderr (as they arrived, the last 64 KiB) go to `runOutput.outputs` too, in `run` and sandbox `actions` (probes are unchanged); `value` still reads stdout only |

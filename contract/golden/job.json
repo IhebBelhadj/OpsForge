@@ -20,7 +20,9 @@
       "x.seconds": 0.0,
       "x.value": 42.0
     },
-    "outputs": {}
+    "outputs": {
+      "x": "42\n"
+    }
   },
   "problem": null,
   "sandbox": "0123abcd",
