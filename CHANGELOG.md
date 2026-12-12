@@ -5,7 +5,15 @@ OpsForge follows semantic versioning from `v1.0.0`; the API contract's versions 
 
 ## Unreleased
 
-- **Programs (contract minor 2, 1.2.0-dev, 2026-10-29):** step `program: {runtime, files, cmd, timeout}` runs
+## 1.2.0 (2026-12-12)
+
+Contract 1.2: environments (minor 1) and programs (minor 2), both additive over 1.0 (`contract/README.md`). OpsForge
+Academy's coding challenges use programs.
+
+- **Environments (contract minor 1):** a sandbox may bring its own `environment` (`environment.schema.json`), the
+  `environment` step (a merge patch), `opsforge env apply/plan/show`.
+
+- **Programs (contract minor 2, 2026-10-29):** step `program: {runtime, files, cmd, timeout}` runs
   workspace files in a pod of the sandbox's namespace (`render.RUNTIMES`: `python` 3.14, `javascript` Node 24, `go`
   1.27, Alpine images): files read-only in `/work` (a ConfigMap), non-root, read-only root filesystem but `/tmp`, no
   capabilities, no service account token, a NetworkPolicy cutting it off the network, the runtime's memory as limit

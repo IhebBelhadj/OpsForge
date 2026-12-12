@@ -11,7 +11,8 @@ OpsForge only through it (a URL and a token), possibly from another machine; not
 Academy checkout. **Step 7, sandboxes: done** (2026-10-26: an API resource per lab/challenge attempt, sized by the
 course's requirements, always cleaned up by OpsForge; `lab/sandboxes.py`; Academy runs every attempt in one and the
 six core labs passed live through them). **Released `v1.0.0`** (2026-10-26, `VERSION`): contract 1.0 is frozen;
-changes to it are minors (additions: `CONTRACT_MINOR` + a row in contract/README.md) or a major.
+changes to it are minors (additions: `CONTRACT_MINOR` + a row in contract/README.md) or a major. **Released
+`v1.2.0`** (2026-12-12): contract 1.2 (environments, programs).
 Current status: **Phase 10 done** (2026-10-24): teaching labs. Packs of YAML (now Academy's `labs/`: curricula → levels →
 labs with probe/quiz/confirm checks, badges); all 6 core labs pass on the live stretched lab and leave `verify` green.
 Its Python server and UI were removed in Phase 11's split step 3 (2026-10-25) and the packs moved to Academy; the
